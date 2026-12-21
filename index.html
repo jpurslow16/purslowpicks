@@ -28,7 +28,7 @@
     border-bottom: 1px solid var(--line);
   }
   .bar {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 18px 24px;
     display: flex;
@@ -76,7 +76,7 @@
   .contact a:hover { text-decoration: underline; }
   .linkedin svg { width: 16px; height: 16px; fill: #fff; }
   main {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 40px 24px 56px;
   }
@@ -103,10 +103,10 @@
     border-collapse: collapse;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 0.95rem;
-    min-width: 720px;
+    min-width: 1000px;
   }
   th, td {
-    padding: 12px 14px;
+    padding: 10px 10px;
     border: 1px solid var(--line);
     text-align: center;
     white-space: nowrap;
@@ -161,6 +161,8 @@
     color: var(--muted);
   }
   footer .bar { display: block; }
+  .pos { color: var(--buy); font-weight: bold; }
+  .neg { color: var(--sell); font-weight: bold; }
 </style>
 </head>
 <body>
@@ -198,6 +200,9 @@
           <th>Price target</th>
           <th>Implied upside</th>
           <th>Market cap</th>
+          <th>Current price</th>
+          <th>Return since<br>publication</th>
+          <th>S&amp;P 500<br>same period</th>
           <th>Report</th>
         </tr>
       </thead>
@@ -209,6 +214,9 @@
           <td>$12.54</td>
           <td>&ndash;4.5%</td>
           <td>$17.0 billion</td>
+          <td data-field="current_price" data-ticker="SOFI">&ndash;</td>
+          <td data-field="return" data-ticker="SOFI">&ndash;</td>
+          <td data-field="spy_return" data-ticker="SOFI">&ndash;</td>
           <td><a class="read" href="reports/SOFI-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report</a></td>
         </tr>
         <tr>
@@ -218,12 +226,15 @@
           <td>$36.87</td>
           <td>28.6%</td>
           <td>$9.6 billion</td>
+          <td data-field="current_price" data-ticker="ONON">&ndash;</td>
+          <td data-field="return" data-ticker="ONON">&ndash;</td>
+          <td data-field="spy_return" data-ticker="ONON">&ndash;</td>
           <td><a class="read" href="reports/ONON-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report</a></td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Prices are closing prices on the date shown. Each report opens as a PDF.</p>
+  <p class="note">Report prices are closing prices on the date shown. Current prices and returns update automatically after each weekday close using Yahoo Finance data<span id="asof"></span>. The S&amp;P 500 return uses SPY over the same period. Each report opens as a PDF.</p>
 </main>
 
 <footer>
@@ -231,5 +242,28 @@
     For academic purposes only; not investment advice. &copy; 2026 Jared Purslow &middot; <a href="mailto:purslow@bc.edu" style="color:inherit">purslow@bc.edu</a>
   </div>
 </footer>
+<script>
+  fetch('data/performance.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(data => {
+      if (!data.as_of) return;
+      const pct = v => (v > 0 ? '+' : v < 0 ? '\u2013' : '') + Math.abs(v * 100).toFixed(1) + '%';
+      document.querySelectorAll('td[data-ticker]').forEach(td => {
+        const s = data.stocks[td.dataset.ticker];
+        if (!s) return;
+        const v = s[td.dataset.field];
+        if (v === undefined || v === null) return;
+        if (td.dataset.field === 'current_price') {
+          td.textContent = '$' + v.toFixed(2);
+        } else {
+          td.textContent = pct(v);
+          td.className = v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+        }
+      });
+      const d = new Date(data.as_of + 'T12:00:00');
+      document.getElementById('asof').textContent = ' (as of ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ')';
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>

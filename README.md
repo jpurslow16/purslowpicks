@@ -17,3 +17,10 @@ Add the PDF to `reports/`, then copy one of the `<tr>` rows in `index.html` and 
 ## Publishing
 
 Turn on GitHub Pages under Settings > Pages, with the source set to the `main` branch and the root folder.
+
+## Live prices
+
+A GitHub Actions workflow (`.github/workflows/update-prices.yml`) runs after each weekday close. It pulls prices from Yahoo Finance with `scripts/update_prices.py` and writes `data/performance.json`, which the page reads to fill the current price and return columns.
+
+- Run it by hand from the Actions tab: Update prices > Run workflow.
+- When you add a report, add it to `data/reports.json` (ticker, rating, report price, the date of that price and target) and give its table row cells with a matching `data-ticker`.

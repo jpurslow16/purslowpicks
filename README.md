@@ -1,4 +1,4 @@
-# Purslow Picks
+# Purslow Research
 
 Equity research reports by Jared Purslow.
 

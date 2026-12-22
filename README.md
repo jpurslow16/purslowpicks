@@ -7,7 +7,7 @@ Equity research reports by Jared Purslow.
 
 ## Updating a report
 
-1. Replace the PDF in `reports/` with the new version, keeping the same file name.
+1. Add the new PDF to `reports/` (for example `ONON-Report-2026-12-19.pdf`) and point the links for that report in `index.html` to it.
 2. If the rating, price, target, upside or market cap changed, edit that row in `index.html`.
 
 ## Adding a report

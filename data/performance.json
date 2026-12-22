@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "benchmark": "SPY",
   "stocks": {
     "SOFI": {
-      "current_price": 13.06,
-      "return": -0.0053,
-      "spy_return": 0.0056,
-      "excess_return": -0.011
+      "current_price": 12.98,
+      "return": -0.0114,
+      "spy_return": 0.0018,
+      "excess_return": -0.0132
     },
     "ONON": {
-      "current_price": 28.5,
-      "return": -0.0059,
-      "spy_return": 0.0172,
-      "excess_return": -0.0231
+      "current_price": 27.85,
+      "return": -0.0286,
+      "spy_return": 0.0133,
+      "excess_return": -0.0419
     }
   }
 }

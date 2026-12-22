@@ -7,273 +7,210 @@
 <meta name="description" content="Independent equity research reports by Jared Purslow, MSF candidate at Boston College.">
 <style>
   :root {
-    --ink: #1a1f2b;
-    --muted: #5b6473;
-    --line: #e3e7ee;
-    --accent: #1f4e79;
-    --head: #dce9ee;
-    --buy: #1e7a46;
-    --hold: #9a6b00;
-    --sell: #b3261e;
+    --navy: #0b2545;
+    --navy-2: #13315c;
+    --ink: #1b2433;
+    --muted: #5d6878;
+    --line: #dde3ea;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --green: #2e7d5b;
+    --green-soft: #e6f2ec;
+    --amber: #b7791f;
+    --red: #b3261e;
+    --sans: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    color: var(--ink);
-    background: #fff;
-    line-height: 1.6;
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.55; }
+  a { color: inherit; }
+
+  /* Header */
+  header { background: var(--navy); color: #fff; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; letter-spacing: 0.02em; color: #fff; text-decoration: none; }
+  .brand span { color: #9fd3b8; }
+  .links { display: flex; gap: 8px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; font-weight: 600; padding: 8px 14px; border-radius: 6px; text-decoration: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; transition: background 0.15s; }
+  .btn:hover { background: rgba(255,255,255,0.12); }
+  .btn.solid { background: #fff; color: var(--navy); border-color: #fff; }
+  .btn.solid:hover { background: #e8edf3; }
+  .btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+  /* Profile */
+  .profile { background: var(--card); border-bottom: 1px solid var(--line); }
+  .profile .wrap { display: flex; gap: 28px; align-items: center; padding-top: 36px; padding-bottom: 36px; }
+  .headshot { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--line); flex-shrink: 0; }
+  .profile h1 { margin: 0; font-family: var(--serif); font-size: 2rem; color: var(--navy); }
+  .profile .role { margin: 2px 0 12px; color: var(--muted); font-size: 0.95rem; }
+  .profile p.bio { margin: 0 0 8px; max-width: 720px; font-size: 0.98rem; }
+
+  /* Reports */
+  main { padding: 36px 0 48px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; border-bottom: 2px solid var(--navy); padding-bottom: 8px; }
+  .section-head h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--navy); }
+  .section-head .asof { font-size: 0.82rem; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(11,37,69,0.04); margin-bottom: 18px; overflow: hidden; }
+  .card-top { display: flex; align-items: center; gap: 14px; padding: 18px 20px 14px; }
+  .ticker-badge { width: 52px; height: 52px; border-radius: 10px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; flex-shrink: 0; }
+  .card-title { flex: 1; min-width: 0; }
+  .card-title h3 { margin: 0; font-size: 1.12rem; }
+  .card-title h3 a { text-decoration: none; color: var(--navy); }
+  .card-title h3 a:hover { text-decoration: underline; }
+  .card-title .meta { font-size: 0.82rem; color: var(--muted); }
+  .rating { display: inline-block; min-width: 64px; text-align: center; padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; color: #fff; }
+  .rating.buy { background: var(--green); }
+  .rating.hold { background: var(--amber); }
+  .rating.sell { background: var(--red); }
+  .thesis { margin: 0 20px 16px; padding: 10px 14px; background: var(--green-soft); border-left: 3px solid var(--green); border-radius: 4px; font-family: var(--serif); font-size: 0.98rem; }
+  .metrics { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--line); }
+  .metric { padding: 12px 14px; border-right: 1px solid var(--line); }
+  .metric:last-child { border-right: none; }
+  .metric .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .metric .value { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .metric .sub { font-size: 0.74rem; color: var(--muted); }
+  .metric.live { background: #fafbfc; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .card-foot { display: flex; justify-content: flex-end; padding: 12px 20px; border-top: 1px solid var(--line); background: #fafbfc; }
+  .read { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; background: var(--navy); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+  .read:hover { background: var(--navy-2); }
+  .note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* Footer */
+  footer { background: var(--navy); color: #c9d3e0; font-size: 0.84rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+  footer a { color: #fff; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .metrics { grid-template-columns: repeat(4, 1fr); }
+    .metric { border-bottom: 1px solid var(--line); }
   }
-  header {
-    border-bottom: 1px solid var(--line);
+  @media (max-width: 600px) {
+    .bar { height: auto; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+    .profile .wrap { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .headshot { width: 100px; height: 100px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
   }
-  .bar {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 18px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .brand {
-    font-size: 1.35rem;
-    font-weight: bold;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .linkedin {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.9rem;
-    color: #fff;
-    background: #0a66c2;
-    padding: 8px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-  }
-  .linkedin:hover { background: #084e96; }
-  .links { display: flex; gap: 10px; align-items: center; }
-  .resume {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.9rem;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 7px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-  }
-  .resume:hover { background: var(--accent); color: #fff; }
-  .contact {
-    margin: -8px 0 18px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.95rem;
-  }
-  .contact a { color: var(--accent); text-decoration: none; }
-  .contact a:hover { text-decoration: underline; }
-  .linkedin svg { width: 16px; height: 16px; fill: #fff; }
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 24px 56px;
-  }
-  .intro { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
-  .headshot { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
-  .intro .contact { margin: 0; }
-  .intro .role { margin-bottom: 0; }
-  @media (max-width: 560px) {
-    .intro { flex-direction: column; align-items: flex-start; gap: 14px; }
-    .headshot { width: 104px; height: 104px; }
-  }
-  .about h1 {
-    margin: 0 0 4px;
-    font-size: 2rem;
-  }
-  .about .role {
-    margin: 0 0 18px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.95rem;
-    color: var(--muted);
-  }
-  .about p { margin: 0 0 12px; max-width: 760px; }
-  h2 {
-    margin: 48px 0 16px;
-    font-size: 1.45rem;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 6px;
-  }
-  .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.95rem;
-    min-width: 1000px;
-  }
-  th, td {
-    padding: 10px 10px;
-    border: 1px solid var(--line);
-    text-align: center;
-    white-space: nowrap;
-  }
-  th { background: var(--head); font-weight: bold; }
-  td.company { text-align: left; }
-  td.company a {
-    color: var(--accent);
-    font-weight: bold;
-    text-decoration: none;
-  }
-  td.company a:hover { text-decoration: underline; }
-  td.company span {
-    display: block;
-    color: var(--muted);
-    font-size: 0.82rem;
-    font-weight: normal;
-  }
-  .rating {
-    display: inline-block;
-    min-width: 56px;
-    padding: 3px 10px;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 0.85rem;
-    color: #fff;
-  }
-  .rating.buy { background: var(--buy); }
-  .rating.hold { background: var(--hold); }
-  .rating.sell { background: var(--sell); }
-  .date { color: var(--muted); font-size: 0.8rem; }
-  .read {
-    display: inline-block;
-    padding: 6px 12px;
-    border: 1px solid var(--accent);
-    border-radius: 5px;
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.88rem;
-  }
-  .read:hover { background: var(--accent); color: #fff; }
-  .note {
-    margin-top: 12px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  footer {
-    border-top: 1px solid var(--line);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  footer .bar { display: block; }
-  .pos { color: var(--buy); font-weight: bold; }
-  .neg { color: var(--sell); font-weight: bold; }
 </style>
 </head>
 <body>
 <header>
-  <div class="bar">
-    <a class="brand" href="./">Purslow Picks</a>
-    <div class="links">
-    <a class="resume" href="Jared-Purslow-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <a class="linkedin" href="https://www.linkedin.com/in/jared-purslow-40733a2b5" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-      LinkedIn
-    </a>
-    </div>
+  <div class="wrap bar">
+    <a class="brand" href="./">Purslow <span>Picks</span></a>
+    <nav class="links">
+      <a class="btn" href="Jared-Purslow-Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6zM8 9.6h3.5v1.6H8V9.6z"/></svg>
+        Résumé
+      </a>
+      <a class="btn" href="mailto:purslow@bc.edu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+        Email
+      </a>
+      <a class="btn solid" href="https://www.linkedin.com/in/jared-purslow-40733a2b5" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+    </nav>
   </div>
 </header>
 
-<main>
-  <section class="about">
-    <div class="intro">
-    <img class="headshot" src="images/headshot.jpg" alt="Jared Purslow" width="132" height="132">
+<section class="profile">
+  <div class="wrap">
+    <img class="headshot" src="images/headshot.jpg" alt="Jared Purslow" width="128" height="128">
     <div>
-    <h1>Jared Purslow</h1>
-    <p class="role">MSF Candidate, Boston College &middot; Financial Planning Specialist, Johnson Brunetti</p>
+      <h1>Jared Purslow</h1>
+      <p class="role">MSF Candidate, Boston College &middot; Financial Planning Specialist, Johnson Brunetti</p>
+      <p class="bio">I am a Master of Science in Finance candidate at Boston College’s Carroll School of Management and a summa cum laude graduate of Southern Connecticut State University, where I earned a B.S. in Accounting with a 3.99 GPA.</p>
+      <p class="bio">Through my work at Johnson Brunetti, I have gained experience in portfolio analysis, financial planning and investment operations. My research focuses on fundamental equity analysis, financial modeling and identifying discrepancies between market expectations and intrinsic value.</p>
     </div>
-    </div>
-    <p>I am a Master of Science in Finance candidate at Boston College’s Carroll School of Management and a summa cum laude graduate of Southern Connecticut State University, where I earned a bachelor’s degree in accounting with a 3.99 GPA.</p>
-    <p>I have experience in portfolio analysis and investment operations through my work at Johnson Brunetti. My research focuses on fundamental equity analysis, financial modeling, and identifying discrepancies between market expectations and intrinsic value.</p>
-    <p>I created this website to share my independent investment research, demonstrate my analytical approach, and further develop my skills as an investment professional.</p>
-  </section>
-
-  <h2>Equity Research Reports</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th style="text-align:left">Company</th>
-          <th>Rating</th>
-          <th>Price</th>
-          <th>Price target</th>
-          <th>Implied upside</th>
-          <th>Market cap</th>
-          <th>Current price</th>
-          <th>Return since<br>publication</th>
-          <th>S&amp;P 500<br>same period</th>
-          <th>Report</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="company"><a href="reports/SOFI-Equity-Research-Report.pdf" target="_blank" rel="noopener">SoFi Technologies (SOFI)</a><span>Published December 21, 2026</span></td>
-          <td><span class="rating hold">HOLD</span></td>
-          <td>$13.13<br><span class="date">Dec. 18</span></td>
-          <td>$12.54</td>
-          <td>&ndash;4.5%</td>
-          <td>$17.0 billion</td>
-          <td data-field="current_price" data-ticker="SOFI">&ndash;</td>
-          <td data-field="return" data-ticker="SOFI">&ndash;</td>
-          <td data-field="spy_return" data-ticker="SOFI">&ndash;</td>
-          <td><a class="read" href="reports/SOFI-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report</a></td>
-        </tr>
-        <tr>
-          <td class="company"><a href="reports/ONON-Equity-Research-Report.pdf" target="_blank" rel="noopener">On Holding (ONON)</a><span>Published December 19, 2026</span></td>
-          <td><span class="rating buy">BUY</span></td>
-          <td>$28.67<br><span class="date">Dec. 17</span></td>
-          <td>$36.87</td>
-          <td>28.6%</td>
-          <td>$9.6 billion</td>
-          <td data-field="current_price" data-ticker="ONON">&ndash;</td>
-          <td data-field="return" data-ticker="ONON">&ndash;</td>
-          <td data-field="spy_return" data-ticker="ONON">&ndash;</td>
-          <td><a class="read" href="reports/ONON-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report</a></td>
-        </tr>
-      </tbody>
-    </table>
   </div>
-  <p class="note">Report prices are closing prices on the date shown. Current prices and returns update automatically after each weekday close using Yahoo Finance data<span id="asof"></span>. The S&amp;P 500 return uses SPY over the same period. Each report opens as a PDF.</p>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Equity Research Reports</h2>
+      <span class="asof" id="asof"></span>
+    </div>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="ticker-badge">SOFI</div>
+        <div class="card-title">
+          <h3><a href="reports/SOFI-Equity-Research-Report.pdf" target="_blank" rel="noopener">SoFi Technologies</a></h3>
+          <div class="meta">NASDAQ: SOFI &middot; Published Dec 21, 2026</div>
+        </div>
+        <span class="rating hold">HOLD</span>
+      </div>
+      <p class="thesis">Despite strong earnings growth, I believe SoFi’s current valuation already reflects much of its expected improvement in profitability.</p>
+      <div class="metrics">
+        <div class="metric"><div class="label">Price at publication</div><div class="value">$13.13</div><div class="sub">Dec 18, 2026 close</div></div>
+        <div class="metric"><div class="label">Price target</div><div class="value">$12.54</div></div>
+        <div class="metric"><div class="label">Implied upside</div><div class="value neg">−4.5%</div></div>
+        <div class="metric"><div class="label">Market cap</div><div class="value">$17.0B</div></div>
+        <div class="metric live"><div class="label">Current price</div><div class="value" data-ticker="SOFI" data-field="current_price">—</div></div>
+        <div class="metric live"><div class="label">Return since publication</div><div class="value" data-ticker="SOFI" data-field="return">—</div></div>
+        <div class="metric live"><div class="label">S&amp;P 500, same period</div><div class="value" data-ticker="SOFI" data-field="spy_return">—</div></div>
+      </div>
+      <div class="card-foot"><a class="read" href="reports/SOFI-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report &rarr;</a></div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="ticker-badge">ONON</div>
+        <div class="card-title">
+          <h3><a href="reports/ONON-Equity-Research-Report.pdf" target="_blank" rel="noopener">On Holding</a></h3>
+          <div class="meta">NYSE: ONON &middot; Published Dec 19, 2026</div>
+        </div>
+        <span class="rating buy">BUY</span>
+      </div>
+      <p class="thesis">I believe the market underestimates On’s international growth potential and ability to expand margins while maintaining premium pricing.</p>
+      <div class="metrics">
+        <div class="metric"><div class="label">Price at publication</div><div class="value">$28.67</div><div class="sub">Dec 17, 2026 close</div></div>
+        <div class="metric"><div class="label">Price target</div><div class="value">$36.87</div></div>
+        <div class="metric"><div class="label">Implied upside</div><div class="value pos">+28.6%</div></div>
+        <div class="metric"><div class="label">Market cap</div><div class="value">$9.6B</div></div>
+        <div class="metric live"><div class="label">Current price</div><div class="value" data-ticker="ONON" data-field="current_price">—</div></div>
+        <div class="metric live"><div class="label">Return since publication</div><div class="value" data-ticker="ONON" data-field="return">—</div></div>
+        <div class="metric live"><div class="label">S&amp;P 500, same period</div><div class="value" data-ticker="ONON" data-field="spy_return">—</div></div>
+      </div>
+      <div class="card-foot"><a class="read" href="reports/ONON-Equity-Research-Report.pdf" target="_blank" rel="noopener">Read report &rarr;</a></div>
+    </article>
+
+    <p class="note">Current prices and returns update automatically after each weekday close using Yahoo Finance data. Returns are measured from the price at publication; the S&amp;P 500 return uses SPY over the same period. Each report opens as a PDF.</p>
+  </div>
 </main>
 
 <footer>
-  <div class="bar">
-    For academic purposes only; not investment advice. &copy; 2026 Jared Purslow &middot; <a href="mailto:purslow@bc.edu" style="color:inherit">purslow@bc.edu</a>
+  <div class="wrap">
+    <span>For academic purposes only; not investment advice. &copy; 2026 Jared Purslow</span>
+    <span>Email: <a href="mailto:purslow@bc.edu">purslow@bc.edu</a> &middot; <a href="https://www.linkedin.com/in/jared-purslow-40733a2b5" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="Jared-Purslow-Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
   </div>
 </footer>
+
 <script>
   fetch('data/performance.json', { cache: 'no-store' })
     .then(r => r.json())
     .then(data => {
       if (!data.as_of) return;
-      const pct = v => (v > 0 ? '+' : v < 0 ? '\u2013' : '') + Math.abs(v * 100).toFixed(1) + '%';
-      document.querySelectorAll('td[data-ticker]').forEach(td => {
-        const s = data.stocks[td.dataset.ticker];
+      const pct = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v * 100).toFixed(1) + '%';
+      document.querySelectorAll('[data-ticker]').forEach(el => {
+        const s = data.stocks[el.dataset.ticker];
         if (!s) return;
-        const v = s[td.dataset.field];
+        const v = s[el.dataset.field];
         if (v === undefined || v === null) return;
-        if (td.dataset.field === 'current_price') {
-          td.textContent = '$' + v.toFixed(2);
+        if (el.dataset.field === 'current_price') {
+          el.textContent = '$' + v.toFixed(2);
         } else {
-          td.textContent = pct(v);
-          td.className = v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+          el.textContent = pct(v);
+          el.classList.add(v > 0 ? 'pos' : v < 0 ? 'neg' : 'flat');
         }
       });
       const d = new Date(data.as_of + 'T12:00:00');
-      document.getElementById('asof').textContent = ' (as of ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ')';
+      document.getElementById('asof').textContent = 'Prices as of ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     })
     .catch(() => {});
 </script>
